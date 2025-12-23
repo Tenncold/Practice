@@ -1,0 +1,188 @@
+
+/* 全局样式 */
+body {
+    font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+    background-color: #faf8ef;
+    color: #776e65;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* 头部样式 */
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 80px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.scores-container {
+    display: flex;
+}
+
+.score-box {
+    background-color: #bbada0;
+    color: #f9f6f2;
+    padding: 15px 25px;
+    border-radius: 3px;
+    text-align: center;
+    margin-left: 8px;
+}
+
+.score-title {
+    font-size: 16px;
+    color: #eee4da;
+    display: block;
+}
+
+#score, #best-score {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+/* 游戏介绍与按钮 */
+.game-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#new-game-button {
+    background-color: #8f7a66;
+    color: #f9f6f2;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 3px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#new-game-button:hover {
+    background-color: #9f8b77;
+}
+
+/* 游戏容器 */
+.game-container {
+    margin-top: 20px;
+    position: relative;
+    background-color: #bbada0;
+    border-radius: 6px;
+    padding: 15px;
+    box-sizing: border-box;
+    aspect-ratio: 1 / 1;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.grid-cell {
+    background-color: rgba(238, 228, 218, 0.35);
+    border-radius: 3px;
+    width: 100%;
+    padding-bottom: 100%; /* 保持宽高比为1:1 */
+}
+
+.tile-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 15px;
+}
+
+.tile {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: top 100ms ease-in-out, left 100ms ease-in-out;
+    box-sizing: border-box;
+}
+
+.tile.new-tile {
+    animation: appear 200ms ease-in-out;
+}
+
+.tile.merged-tile {
+    animation: pop 200ms ease-in-out;
+}
+
+@keyframes appear {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 方块颜色 */
+.tile.tile-2 { background: #eee4da; color: #776e65; }
+.tile.tile-4 { background: #ede0c8; color: #776e65; }
+.tile.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile.tile-128 { background: #edcf72; color: #f9f6f2; }
+.tile.tile-256 { background: #edcc61; color: #f9f6f2; }
+.tile.tile-512 { background: #edc850; color: #f9f6f2; }
+.tile.tile-1024 { background: #edc53f; color: #f9f6f2; }
+.tile.tile-2048 { background: #edc22e; color: #f9f6f2; }
+
+/* 游戏说明 */
+.game-explanation {
+    margin-top: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 520px) {
+    .title {
+        font-size: 40px;
+    }
+    .score-box {
+        padding: 10px 15px;
+    }
+    .game-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #new-game-button {
+        margin-top: 10px;
+    }
+}

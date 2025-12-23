@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="heading">
+            <h1 class="title">2048</h1>
+            <div class="scores-container">
+                <div class="score-box">
+                    <span class="score-title">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-title">BEST</span>
+                    <span id="best-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-intro">
+            <p>合并相同方块，得到<strong>2048</strong>的方块!</p>
+            <button id="new-game-button">新游戏</button>
+        </div>
+
+        <div class="game-container">
+            <div class="grid-container">
+                <!-- 16 grid cells for the background -->
+            </div>
+            <div class="tile-container">
+                <!-- Tiles will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <div class="game-explanation">
+            <p><strong>2048的玩法:</strong></p>
+            <p>使用方向键移动方块，两个数字相同的方块撞在一起后，将会合并为一个数字是原来两倍的新方块！</p>
+            <p>在手机上可以滑动屏幕来移动方块！</p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
